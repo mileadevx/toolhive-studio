@@ -12,7 +12,7 @@ permissions:
 jobs:
   validate-tag:
     name: Validate Tag
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Validate tag format
         shell: bash
@@ -26,7 +26,7 @@ jobs:
 
   validate-prerelease:
     name: Validate Prerelease Tag
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Validate prerelease tag
         if: ${{ github.event.release.prerelease == true }}
