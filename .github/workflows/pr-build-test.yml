@@ -17,7 +17,7 @@ jobs:
   # Gate job to check if we should run the build
   check-trigger:
     name: Check Trigger
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: github.event.issue.pull_request && contains(github.event.comment.body, '/build-test')
     outputs:
       pr_number: ${{ steps.pr-info.outputs.pr_number }}
@@ -241,7 +241,7 @@ jobs:
   post-comment:
     name: Post Download Links
     needs: [check-trigger, build]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: always() && needs.check-trigger.result == 'success'
     steps:
       - name: Get workflow run URL
